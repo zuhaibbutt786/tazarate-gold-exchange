@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TazaRate Gold & Exchange — Real-time forex rates, gold & silver jeweler calculator, multi-currency watchlist, and price alerts." />
+  <meta name="theme-color" content="#0f766e" />
+  <title>TazaRate Gold & Exchange — Real-time Rates, Gold Calculator & Alerts</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='white'%3ET%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal-50:#f0fdfa;--teal-100:#ccfbf1;--teal-200:#99f6e4;--teal-400:#2dd4bf;--teal-500:#14b8a6;--teal-600:#0d9488;--teal-700:#0f766e;--teal-800:#115e59;
+      --gold:#d4a017;--gold-light:#f5d76e;--slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;--slate-800:#1e293b;--slate-900:#0f172a;
+      --radius:16px;--shadow:0 10px 40px -10px rgba(15,118,110,.25);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,sans-serif;color:var(--slate-800);background:var(--slate-50);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin-inline:auto}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--slate-200)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:1.1rem;color:var(--teal-800)}
+    .brand img{width:40px;height:40px;border-radius:10px}
+    .nav-links{display:flex;gap:1.75rem;font-size:.95rem;font-weight:500;color:var(--slate-600)}
+    .nav-links a:hover{color:var(--teal-700)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1.35rem;border-radius:999px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:linear-gradient(135deg,var(--teal-600),var(--teal-700));color:#fff;box-shadow:0 4px 14px rgba(13,148,136,.4)}
+    .btn-outline{background:#fff;color:var(--teal-700);border:2px solid var(--teal-200)}
+    .btn-gold{background:linear-gradient(135deg,#e6b422,#c9a227);color:#1a1a1a;box-shadow:0 4px 14px rgba(212,160,23,.4)}
+    .hero{position:relative;overflow:hidden;padding:4.5rem 0 5rem;background:linear-gradient(145deg,#0f766e 0%,#0d9488 35%,#14b8a6 70%,#5eead4 100%);color:#fff}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 40%,rgba(255,255,255,.12),transparent 50%),radial-gradient(ellipse 60% 50% at 85% 20%,rgba(245,215,110,.15),transparent 45%);pointer-events:none}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+    .hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:.35rem .85rem;border-radius:999px;font-size:.8rem;font-weight:600;margin-bottom:1.25rem}
+    .hero h1{font-size:clamp(2.1rem,4.5vw,3.15rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem}
+    .hero h1 span{background:linear-gradient(90deg,var(--gold-light),#fff8dc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-desc{font-size:1.1rem;opacity:.92;max-width:34rem;margin-bottom:1.75rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:2rem}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:1.5rem 2.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.2)}
+    .stat strong{display:block;font-size:1.35rem;font-weight:800}
+    .stat span{font-size:.85rem;opacity:.85}
+    .hero-visual{display:flex;justify-content:center}
+    .phone-mock{width:min(280px,100%);aspect-ratio:9/17;background:linear-gradient(160deg,#134e4a,#0f766e);border-radius:36px;padding:12px;box-shadow:0 0 0 3px rgba(255,255,255,.15),0 25px 60px -15px rgba(0,0,0,.45)}
+    .phone-screen{height:100%;background:linear-gradient(180deg,#0f172a,#134e4a);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;padding:1.25rem 1rem;color:#fff}
+    .phone-notch{width:90px;height:8px;background:#0f172a;border-radius:4px;margin:0 auto 1rem}
+    .phone-header{text-align:center;font-weight:700;font-size:.85rem;margin-bottom:1rem;opacity:.9}
+    .phone-rate{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.9rem;margin-bottom:.65rem}
+    .phone-rate .pair{font-size:.75rem;opacity:.7;margin-bottom:.2rem}
+    .phone-rate .value{font-size:1.35rem;font-weight:800;color:var(--gold-light)}
+    .phone-rate .change{font-size:.7rem;color:#4ade80}
+    .phone-tabs{margin-top:auto;display:flex;justify-content:space-around;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.1);font-size:.6rem;opacity:.8}
+    .section{padding:4.5rem 0}
+    .section-header{text-align:center;max-width:640px;margin:0 auto 3rem}
+    .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal-600);margin-bottom:.6rem}
+    .section-header h2{font-size:clamp(1.75rem,3.5vw,2.35rem);font-weight:800;color:var(--slate-900);letter-spacing:-.02em;margin-bottom:.75rem}
+    .section-header p{color:var(--slate-600);font-size:1.05rem}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+    .feature-card{background:#fff;border:1px solid var(--slate-200);border-radius:var(--radius);padding:1.75rem 1.5rem;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--teal-200)}
+    .feature-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem;background:linear-gradient(135deg,var(--teal-50),var(--teal-100));color:var(--teal-700)}
+    .feature-card.gold .feature-icon{background:linear-gradient(135deg,#fef9c3,#fef08a);color:#a16207}
+    .feature-card h3{font-size:1.15rem;font-weight:700;color:var(--slate-900);margin-bottom:.5rem}
+    .feature-card p{font-size:.95rem;color:var(--slate-600);line-height:1.55}
+    .highlights{background:#fff;border-block:1px solid var(--slate-200);padding:2.5rem 0}
+    .highlights-row{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem 3.5rem;text-align:center}
+    .highlight-item .num{font-size:1.75rem;font-weight:800;color:var(--teal-700)}
+    .highlight-item .label{font-size:.9rem;color:var(--slate-500);font-weight:500}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    .detail-card{background:#fff;border-radius:var(--radius);border:1px solid var(--slate-200);padding:2rem;box-shadow:0 4px 20px -8px rgba(0,0,0,.06)}
+    .detail-card h3{font-size:1.25rem;font-weight:700;margin-bottom:.75rem;color:var(--slate-900)}
+    .detail-card ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+    .detail-card li{display:flex;align-items:flex-start;gap:.6rem;color:var(--slate-600);font-size:.95rem}
+    .detail-card li::before{content:'✓';flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--teal-100);color:var(--teal-700);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+    .cta{background:linear-gradient(145deg,var(--teal-800),var(--teal-600));color:#fff;padding:4rem 0;text-align:center;position:relative;overflow:hidden}
+    .cta h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;margin-bottom:.75rem}
+    .cta p{opacity:.9;max-width:480px;margin:0 auto 1.75rem;font-size:1.05rem}
+    .cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.85rem}
+    footer{background:var(--slate-900);color:var(--slate-200);padding:2.5rem 0 1.75rem;font-size:.9rem}
+    .footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;margin-bottom:2rem}
+    .footer-brand{display:flex;align-items:center;gap:.65rem;font-weight:700;color:#fff}
+    .footer-brand img{width:36px;height:36px;border-radius:8px}
+    .footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+    .footer-links a:hover{color:var(--teal-400)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.25rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;color:var(--slate-500);font-size:.85rem}
+    @media(max-width:900px){
+      .hero-grid{grid-template-columns:1fr;text-align:center}
+      .hero-desc{margin-inline:auto}
+      .hero-actions,.hero-stats{justify-content:center}
+      .hero-visual{order:-1}
+      .phone-mock{width:220px}
+      .features-grid{grid-template-columns:1fr 1fr}
+      .detail-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+    @media(max-width:560px){.features-grid{grid-template-columns:1fr}.hero{padding:3rem 0 3.5rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='white'%3ET%3C/text%3E%3C/svg%3E" alt="TazaRate" width="40" height="40" />
+        <span>TazaRate</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#details">Why TazaRate</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a href="#download" class="btn btn-primary">Get the App</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">✨ Real-time rates · Gold &amp; Forex</div>
+        <h1>Track <span>Gold, Silver &amp; Currency</span> rates in one place</h1>
+        <p class="hero-desc">TazaRate Gold &amp; Exchange brings live forex rates, a professional jeweler’s gold &amp; silver calculator, multi-currency watchlist, and smart price alerts — built for traders, jewelers, and everyday users.</p>
+        <div class="hero-actions">
+          <a href="#download" class="btn btn-gold">Google Play</a>
+          <a href="#features" class="btn btn-outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)">Explore Features</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>Live</strong><span>Forex &amp; bullion rates</span></div>
+          <div class="stat"><strong>6 Tabs</strong><span>Converter to Alerts</span></div>
+          <div class="stat"><strong>EN · اردو</strong><span>Bilingual interface</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-mock" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-header">TazaRate Gold &amp; Exchange</div>
+            <div class="phone-rate"><div class="pair">Gold (XAU) · USD</div><div class="value">$2,648.40</div><div class="change">▲ +0.82% today</div></div>
+            <div class="phone-rate"><div class="pair">USD → PKR</div><div class="value">278.45</div><div class="change">▲ +0.15%</div></div>
+            <div class="phone-rate"><div class="pair">22K Gold / g</div><div class="value">$79.12</div><div class="change">Live · Karat calc</div></div>
+            <div class="phone-tabs"><span>Converter</span><span>Watchlist</span><span>Karats</span><span>Alerts</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlights">
+    <div class="container highlights-row">
+      <div class="highlight-item"><span class="num">Real-time</span><span class="label">Exchange rates</span></div>
+      <div class="highlight-item"><span class="num">24K–10K</span><span class="label">Gold karat calculator</span></div>
+      <div class="highlight-item"><span class="num">Jeweler</span><span class="label">Shop cost calculator</span></div>
+      <div class="highlight-item"><span class="num">Alerts</span><span class="label">Price notifications</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Features</span>
+        <h2>Everything you need for gold &amp; forex</h2>
+        <p>From live conversion to professional karat math and gem guidance — designed for speed and clarity.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card"><div class="feature-icon">🔄</div><h3>Currency Converter</h3><p>Convert between major fiat currencies and precious metals with live rates, quick amount chips, and one-tap swap.</p></article>
+        <article class="feature-card"><div class="feature-icon">📋</div><h3>Multi-Currency Watchlist</h3><p>Pin the pairs and metals you care about. Track multiple rates at a glance and manage favorites with ease.</p></article>
+        <article class="feature-card gold"><div class="feature-icon">🏅</div><h3>Karats Calculator</h3><p>Accurate purity math for 24K, 22K, 21K, 18K, 14K, 10K and more. Instant price per gram based on live gold rates.</p></article>
+        <article class="feature-card gold"><div class="feature-icon">🧮</div><h3>Gold Shop Calculator</h3><p>Professional jeweler tools: weight, making charges, wastage, and final customer price — built for gold &amp; silver shops.</p></article>
+        <article class="feature-card"><div class="feature-icon">💎</div><h3>Gems Guide</h3><p>Quick reference for popular gemstones — helpful context when valuing jewelry alongside gold and silver.</p></article>
+        <article class="feature-card"><div class="feature-icon">🔔</div><h3>Price Alerts</h3><p>Set ABOVE / BELOW alerts on currencies or metals. Get notified when your target price is hit so you never miss a move.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="details" style="background:var(--slate-100);padding-top:3.5rem">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Why TazaRate</span>
+        <h2>Built for traders, jewelers &amp; daily users</h2>
+        <p>Clean design, bilingual support, and practical tools that work offline-friendly with smart caching.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-card"><h3>🌍 Language &amp; Theme</h3><ul><li>Full English and Urdu (اردو) interface</li><li>One-tap language toggle</li><li>Dark &amp; light mode for comfortable viewing</li><li>RTL-friendly layout for Urdu users</li></ul></div>
+        <div class="detail-card"><h3>⚡ Reliable Rates</h3><ul><li>Live forex and bullion (gold/silver) rates</li><li>Local caching so rates stay available offline</li><li>Pull-to-refresh and clear last-updated times</li><li>Support for major pairs and popular metals</li></ul></div>
+        <div class="detail-card"><h3>🏪 For Gold Shops</h3><ul><li>Karat purity factors and price per gram</li><li>Making charges &amp; wastage inputs</li><li>Quick total for customer quotes</li><li>Silver calculations included</li></ul></div>
+        <div class="detail-card"><h3>📱 Simple &amp; Fast</h3><ul><li>Six focused tabs — no clutter</li><li>Modern Material Design 3 UI</li><li>Works on phones and tablets</li><li>Lightweight and battery-friendly</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="download">
+    <div class="container">
+      <h2>Get TazaRate on Google Play</h2>
+      <p>Real-time rates, karat tools, shop calculator, and price alerts — free to download. Coming soon to the Play Store.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-gold" id="play-link">Download on Google Play</a>
+        <a href="#features" class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">See all features</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='white'%3ET%3C/text%3E%3C/svg%3E" alt="" width="36" height="36" />
+          <span>TazaRate Gold &amp; Exchange</span>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#details">Why TazaRate</a>
+          <a href="#download">Download</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TazaRate. All rights reserved.</span>
+        <span>Real-time forex · Gold &amp; silver tools · Price alerts</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('play-link')?.addEventListener('click', function (e) {
+      if (this.getAttribute('href') === '#') {
+        e.preventDefault();
+        alert('Play Store link will be available after the app is published. Update the href in index.html with your listing URL.');
+      }
+    });
+  </script>
+</body>
+</html>
